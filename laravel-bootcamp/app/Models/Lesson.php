@@ -25,6 +25,6 @@ class Lesson extends Model
 
     public function getDurationAttribute($duration)
     {
-        return CarbonInterval::seconds($duration)->cascade()->format('%H:%I:$S');
+        return CarbonInterval::seconds($duration)->cascade()->format('%H:%I:%S');
     }
 }

@@ -7,14 +7,7 @@
             <div class="rounded-2xl bg-white p-6 shadow">
                 <h3 class="mb-4 text-lg font-semibold">Aulas do Curso</h3>
                 <ul class="space-y-3 text-gray-700">
-                    @foreach ($course->lessons as $key => $lesson)
-                        <li class="flex items-center justify-between">
-                            <a class="flex items-center gap-2 hover:text-indigo-600" href="{{ route('lesson.show', [$course, $lesson]) }}">
-                                <span class="text-sm">{{ $key + 1 }}.</span> {{ $lesson->title }}
-                            </a>
-                            <span>{{ $lesson->duration }}</span>
-                        </li>
-                    @endforeach
+                    <x-lessons :canAccess="$canAccess" :course="$course" />
                 </ul>
             </div>
         </aside>

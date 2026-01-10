@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class CourseController extends Controller
 {
@@ -38,9 +39,12 @@ class CourseController extends Controller
     {
         $course->load('lessons');
 
+        $canAccess = Auth::user()?->can('access', $course);
+
         return view('course.show', [
             'title' => 'Course',
             'course' => $course,
+            'canAccess' => $canAccess,
         ]);
     }
 

@@ -15,7 +15,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home.index');
 Route::get('/course/{course:slug}', [CourseController::class, 'show'])->name('course.show');
-Route::get('/course/{course:slug}/lesson/{lesson:slug}', [LessonController::class, 'show'])->name('lesson.show');
+Route::get('/course/{course:slug}/lesson/{lesson:slug}', [LessonController::class, 'show'])
+    ->middleware('can:access,course')
+    ->name('lesson.show');
 Route::get('/courses', [CoursesController::class, 'index'])->name('courses.index');
 Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
 
