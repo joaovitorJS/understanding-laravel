@@ -57,7 +57,6 @@
                             <span class="text-center italic text-red-600">{{ $message }}</span>
                         @enderror
                     </div>
-                    >
 
                     <!-- Lembrar login -->
                     <div class="flex items-center justify-between">
