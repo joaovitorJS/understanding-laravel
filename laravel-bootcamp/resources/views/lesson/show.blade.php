@@ -40,20 +40,36 @@
         </div>
 
         <!-- Comentários -->
+        <a id="comment" href=""></a>
         <div class="rounded-2xl bg-white p-6 shadow">
             <h2 class="mb-4 text-lg font-semibold">Comentários ({{ $lesson->comments->count() }})</h2>
 
             <!-- Formulário -->
-            <form class="mb-4">
-                <textarea
-                    class="w-full rounded-lg border p-3"
-                    rows="3"
-                    placeholder="Deixe seu comentário..."
-                ></textarea>
-                <button class="mt-2 rounded-lg bg-indigo-600 px-4 py-2 text-white">
-                    Enviar
-                </button>
-            </form>
+            @can('comment', $lesson)
+                @error('comment')
+                    <div class="mb-3 rounded bg-red-600 p-2 text-center text-white">{{ $message }}</div>
+                @enderror
+
+                @session('success')
+                    <div class="mb-3 rounded bg-green-600 p-2 text-center text-white">{{ $value }}</div>
+                @endsession
+                <form
+                    class="mb-4"
+                    method="POST"
+                    action="{{ route('comment.store', $lesson) }}#comment"
+                >
+                    @csrf
+                    <textarea
+                        class="w-full rounded-lg border p-3"
+                        name="comment"
+                        rows="3"
+                        placeholder="Deixe seu comentário..."
+                    ></textarea>
+                    <button class="mt-2 cursor-pointer rounded-lg bg-indigo-600 px-4 py-2 text-white" type="submit">
+                        Enviar
+                    </button>
+                </form>
+            @endcan
 
             <!-- Lista de comentários -->
             @foreach ($lesson->comments as $comment)

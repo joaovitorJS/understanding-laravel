@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\CoursesController;
@@ -16,7 +17,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home.index');
 Route::get('/course/{course:slug}', [CourseController::class, 'show'])->name('course.show');
 Route::get('/course/{course:slug}/lesson/{lesson:slug}', [LessonController::class, 'show'])
-    ->middleware('can:access,course')
+    ->middleware('can:access,course,lesson')
     ->name('lesson.show');
 Route::get('/courses', [CoursesController::class, 'index'])->name('courses.index');
 Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
@@ -43,6 +44,10 @@ Route::controller(ForgotPasswordController::class)
         Route::post('/', 'store')->name('store');
         Route::put('/', 'update')->name('update');
     })->middleware('guest');
+
+Route::post('/comment/{id}', [CommentController::class, 'store'])
+    // ->middleware('can:comment,lesson')
+    ->name('comment.store');
 
 Route::delete('/logout', [LoginController::class, 'destroy'])->name('login.destroy');
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
