@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Auth;
 
 class LessonDetailsService
 {
-    public function getLessonData(Course $course, Lesson $lesson)
+    public function getLessonData(Course $course, Lesson $lesson): array
     {
         $lesson->load([
             'comments' => fn ($q) => $q->latest('id'),

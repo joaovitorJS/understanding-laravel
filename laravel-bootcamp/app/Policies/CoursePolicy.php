@@ -15,10 +15,13 @@ class CoursePolicy
         if (! $user) {
             return $isFree;
         }
-
-        return $user->purchases()
+        if ($user->purchases()
             ->where('course_id', $course->id)
             ->where('payment_status', 'paid')
-            ->exists() || $isFree;
+            ->exists()) {
+            return true;
+        }
+
+        return (bool) $isFree;
     }
 }

@@ -23,7 +23,7 @@ class Lesson extends Model
         return $this->hasMany(Comment::class);
     }
 
-    public function getDurationAttribute($duration)
+    public function getDurationAttribute($duration): string
     {
         return CarbonInterval::seconds($duration)->cascade()->format('%H:%I:%S');
     }

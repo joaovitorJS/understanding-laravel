@@ -13,8 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        Authenticate::redirectUsing(fn () => route('login.index')); // auth
-        RedirectIfAuthenticated::redirectUsing(fn () => route('home.index')); // guest
+        Authenticate::redirectUsing(fn (): string => route('login.index')); // auth
+        RedirectIfAuthenticated::redirectUsing(fn (): string => route('home.index')); // guest
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
