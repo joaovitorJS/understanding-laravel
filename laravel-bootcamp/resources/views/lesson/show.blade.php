@@ -45,7 +45,8 @@
             <h2 class="mb-4 text-lg font-semibold">Comentários ({{ $lesson->comments->count() }})</h2>
 
             <!-- Formulário -->
-            @can('comment', $lesson)
+            @if ($canComment)
+                <x-modal-reply />
                 @error('comment')
                     <div class="mb-3 rounded bg-red-600 p-2 text-center text-white">{{ $message }}</div>
                 @enderror
@@ -69,7 +70,7 @@
                         Enviar
                     </button>
                 </form>
-            @endcan
+            @endif
 
             <!-- Lista de comentários -->
             @foreach ($lesson->comments as $comment)
@@ -82,7 +83,20 @@
                         <p class="mb-2 text-gray-600">{{ $comment->content }}</p>
 
                         {{-- Botão responder --}}
-                        <button class="text-sm text-indigo-600 hover:underline">Responder</button>
+                        @if ($canComment)
+                            <button
+                                class="cursor-pointer text-sm text-indigo-600 hover:underline"
+                                command="show-modal"
+                                commandFor="dialog"
+                                x-data="{}"
+                                @click="$dispatch('modal-reply', {
+                                    commentId: @js($comment->id),
+                                    replyTo: @js($comment->user->full_name)
+                                })"
+                            >
+                                Responder
+                            </button>
+                        @endif
 
                         {{-- Respostas --}}
                         @foreach ($comment->replies as $reply)

@@ -12,6 +12,12 @@ class Reply extends Model
     /** @use HasFactory<\Database\Factories\ReplyFactory> */
     use HasFactory;
 
+    protected $fillable = [
+        'comment_id',
+        'user_id',
+        'content',
+    ];
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
