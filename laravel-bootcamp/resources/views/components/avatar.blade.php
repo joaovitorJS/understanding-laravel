@@ -1,7 +1,7 @@
 @if (auth()->user()->profile?->avatar)
     <img
         class="h-8 w-8 rounded-full border border-gray-300 object-cover"
-        src="{{ asset(auth()->user()->profile->avatar) }}"
+        src="{{ Storage::url(auth()->user()->profile->avatar) }}"
         alt="{{ auth()->user()->first_name }}"
     />
 @else

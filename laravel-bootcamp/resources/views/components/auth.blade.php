@@ -34,7 +34,7 @@
             @click.away="open = false"
             x-cloak
         >
-            <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" href="">
+            <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" href="{{ route('profile.edit') }}">
                 Perfil
             </a>
             <form
