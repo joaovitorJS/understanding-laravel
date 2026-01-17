@@ -167,5 +167,134 @@
             @endif
         </div>
 
+        <a id="form-update-user" href=""></a>
+        <div class="w-full max-w-xl space-y-8 rounded-2xl bg-white p-8 shadow-lg">
+
+            <!-- Título -->
+            <div class="space-y-2 text-center">
+                <h2 class="text-3xl font-extrabold tracking-tight text-gray-800">
+                    Dados da Conta
+                </h2>
+
+                <p class="text-sm text-gray-500">
+                    Atualize suas informações de cadastro
+                </p>
+
+                <div class="mx-auto h-1 w-16 rounded-full bg-indigo-600"></div>
+            </div>
+
+            {{-- Mensagem de sucesso --}}
+            @session('success-user')
+                <div class="rounded-lg bg-green-600 p-3 text-center text-sm text-white">
+                    {{ $value }}
+                </div>
+            @endsession
+
+            <!-- Formulário -->
+            <form
+                class="space-y-6"
+                action="{{ route('user.update', auth()->id()) . '#form-update-user' }}"
+                method="POST"
+            >
+                @csrf
+                @method('PUT')
+
+                <!-- Firstname -->
+                <div>
+                    <label class="mb-1 block text-sm font-semibold text-gray-700">
+                        First name
+                    </label>
+
+                    @error('firstName')
+                        <p class="mb-1 text-sm italic text-red-600">
+                            {{ $message }}
+                        </p>
+                    @enderror
+
+                    <input
+                        class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        type="text"
+                        value="{{ old('firstName') ?? auth()->user()->firstName }}"
+                        name="firstName"
+                        placeholder="Your firstname"
+                    >
+                </div>
+
+                <!-- Lastname -->
+                <div>
+                    <label class="mb-1 block text-sm font-semibold text-gray-700">
+                        Last name
+                    </label>
+
+                    @error('lastName')
+                        <p class="mb-1 text-sm italic text-red-600">
+                            {{ $message }}
+                        </p>
+                    @enderror
+
+                    <input
+                        class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        type="text"
+                        value="{{ old('lastName') ?? auth()->user()->lastName }}"
+                        name="lastName"
+                        placeholder="Your lastname"
+                    >
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label class="mb-1 block text-sm font-semibold text-gray-700">
+                        E-mail
+                    </label>
+
+                    @error('email')
+                        <p class="mb-1 text-sm italic text-red-600">
+                            {{ $message }}
+                        </p>
+                    @enderror
+
+                    <input
+                        class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        type="email"
+                        value="{{ old('email') ?? auth()->user()->email }}"
+                        name="email"
+                        placeholder="Your email"
+                    >
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label class="mb-1 block text-sm font-semibold text-gray-700">
+                        Password
+                    </label>
+
+                    @error('password')
+                        <p class="mb-1 text-sm italic text-red-600">
+                            {{ $message }}
+                        </p>
+                    @enderror
+
+                    <input
+                        class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        type="password"
+                        name="password"
+                        placeholder="Your Password"
+                    >
+                </div>
+
+                <!-- Botão -->
+                <div class="pt-4">
+                    <button
+                        class="w-full cursor-pointer rounded-lg bg-indigo-600 py-3 font-semibold text-white shadow-md transition-all duration-200 hover:bg-indigo-700"
+                        type="submit"
+                    >
+                        Atualizar Dados
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
     </div>
 @endsection

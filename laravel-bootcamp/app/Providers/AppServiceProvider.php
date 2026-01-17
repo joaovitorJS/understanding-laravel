@@ -22,8 +22,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        foreach (['update-profile', 'update-avatar'] as $limiter) {
-            RateLimiter::for($limiter, fn(Request $request) => Limit::perMinute(3)->by(
+        foreach (['update-profile', 'update-avatar', 'update-user', 'login'] as $limiter) {
+            RateLimiter::for($limiter, fn (Request $request) => Limit::perMinute(3)->by(
                 $request->user()?->id ?: $request->ip()
             ));
         }

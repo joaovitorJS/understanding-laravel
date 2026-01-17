@@ -24,8 +24,14 @@ Route::get('/course/{course:slug}/lesson/{lesson:slug}', [LessonController::clas
 Route::get('/courses', [CoursesController::class, 'index'])->name('courses.index');
 Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
 
-Route::get('/user/create', [UserController::class, 'create'])->middleware('guest')->name('user.create');
-Route::get('/user', [UserController::class, 'store'])->middleware('guest')->name('user.store');
+Route::controller(UserController::class)
+    ->name('user.')
+    ->prefix('user')
+    ->group(function () {
+        Route::get('/create', 'create')->middleware('guest')->name('create');
+        Route::post('/', 'store')->middleware('guest')->name('store');
+        Route::put('/{user}', 'update')->middleware('auth', 'throttle:update-user')->name('update');
+    });
 
 Route::get('email/verify', [EmailVerifyController::class, 'index'])->middleware('auth')->name('verification.notice');
 Route::post('email/verification-notification', [EmailVerifyController::class, 'send'])->middleware('auth')->name('verification.send');
