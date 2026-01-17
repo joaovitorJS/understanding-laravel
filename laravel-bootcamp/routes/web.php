@@ -53,8 +53,10 @@ Route::middleware('auth')->controller(ProfileController::class)
     ->group(function () {
         Route::get('/edit', 'edit')->name('edit');
         Route::post('/store', 'store')->name('store');
-        Route::put('/update/{profile}', 'update')->name('update')->middleware('can:update,profile');
-        Route::put('/avatar/{profile}', 'avatar')->name('avatar')->middleware('can:update,profile');
+        Route::put('/update/{profile}', 'update')->name('update')
+            ->middleware('can:update,profile', 'throttle:update-profile');
+        Route::put('/avatar/{profile}', 'avatar')->name('avatar')
+            ->middleware('can:update,profile', 'throttle:update-avatar');
     });
 
 Route::post('/comment/reply', [ReplyController::class, 'store'])->name('reply.store');
