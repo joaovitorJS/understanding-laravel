@@ -22,7 +22,6 @@ Route::get('/course/{course:slug}/lesson/{lesson:slug}', [LessonController::clas
     ->middleware('can:access,course,lesson')
     ->name('lesson.show');
 Route::get('/courses', [CoursesController::class, 'index'])->name('courses.index');
-Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
 
 Route::controller(UserController::class)
     ->name('user.')
@@ -69,6 +68,9 @@ Route::post('/comment/reply', [ReplyController::class, 'store'])->name('reply.st
 Route::post('/comment/{id}', [CommentController::class, 'store'])
     // ->middleware('can:comment,lesson')
     ->name('comment.store');
+
+Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
+Route::post('/contact', [ContactController::class, 'store'])->name('contact.store')->middleware('throttle:3,1');
 
 Route::delete('/logout', [LoginController::class, 'destroy'])->name('login.destroy');
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
